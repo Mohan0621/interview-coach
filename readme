@@ -1,0 +1,175 @@
+# 🤖 AI Interview Coach
+
+An intelligent **AI-powered interview practice system** that simulates real technical interviews using **LLM + RAG architecture**.
+
+The system dynamically asks questions, evaluates answers, adapts difficulty, and generates a final performance report.
+
+Built using **LangChain, Streamlit, Ollama (Phi-3), and ChromaDB.**
+
+---
+
+## 🚀 Features
+
+✅ Real-time AI interviewer  
+✅ Adaptive difficulty based on performance  
+✅ Job-description-aware questioning using RAG  
+✅ Answer evaluation with feedback  
+✅ Session-based interview flow  
+✅ Final detailed interview report  
+✅ Multi-format document loading (PDF / TXT / DOCX)  
+✅ Streamlit interactive chat UI  
+
+---
+
+## 🧠 Model Used
+
+This project uses:
+
+**Phi-3 LLM via Ollama**
+
+- Fast local inference  
+- No API cost  
+- Suitable for technical interview simulation  
+- Good reasoning + coding capability  
+
+---
+
+## 🏗️ Architecture
+
+The system follows a modular AI pipeline:
+
+
+Document Loader → Text Splitter → Embeddings → Vector DB (Chroma)
+→ Retriever → Question Generator (RAG)
+→ Interview Chain → Evaluator Chain → Report Generator
+
+
+### Core Components
+
+- **Interview Coach Engine**
+  - Session management
+  - Topic rotation
+  - Adaptive difficulty logic
+
+- **RAG Pipeline**
+  - Job description ingestion
+  - Semantic retrieval
+  - Context-aware question generation
+
+- **Evaluator**
+  - Scores answers
+  - Provides improvement feedback
+  - Suggests follow-up questions
+
+- **Streamlit UI**
+  - Chat-based interview interface
+  - Real-time feedback display
+  - Final report visualization
+
+---
+
+## 📂 Project Structure
+
+
+interview-coach/
+│
+├── app.py # Streamlit UI
+├── coach.py # InterviewCoach main logic
+├── config.py # Settings (model / rag / interview)
+│
+├── chains/
+│ ├── interviewer.py
+│ ├── evaluator.py
+│
+├── rag/
+│ ├── loader.py
+│ ├── setup.py
+│ ├── retriever.py
+│
+├── data/ # Job descriptions / documents
+├── .env
+└── README.md
+
+
+---
+
+## ⚙️ Installation
+
+### 1️⃣ Clone repository
+
+
+git clone <repo-url>
+cd interview-coach
+
+
+### 2️⃣ Create virtual environment
+
+
+python -m venv .venv
+.venv\Scripts\activate # Windows
+
+
+### 3️⃣ Install dependencies
+
+
+pip install -r requirements.txt
+
+
+### 4️⃣ Install Ollama + Phi-3
+
+Download Ollama:
+
+https://ollama.com
+
+Then run:
+
+
+ollama pull phi3
+
+
+---
+
+## ▶️ Run Application
+
+
+streamlit run app.py
+
+
+App will open at:
+
+
+http://localhost:8501
+
+
+---
+
+## 🧪 Example Usage
+
+1. Upload job description  
+2. Start interview  
+3. Answer AI questions  
+4. Get real-time feedback  
+5. Receive final performance report  
+
+---
+
+## 🎯 Future Improvements
+
+- Voice-based interview mode  
+- Resume-based question personalization  
+- Multi-agent interviewer panel  
+- Coding whiteboard integration  
+- Interview analytics dashboard  
+
+---
+
+## 👨‍💻 Author
+
+Built as an **AI Engineering learning project**  
+focused on real-world GenAI system design.
+
+---
+
+## ⭐ If you like this project
+
+Give it a star and contribute!
